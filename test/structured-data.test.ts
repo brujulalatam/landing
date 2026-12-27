@@ -42,8 +42,8 @@ describe('sitemap and robots', () => {
   });
 
   test('marks the language alternates', () => {
-    expect(xml).toContain('<xhtml:link rel="alternate" hreflang="en" href="https://agentbrujula.com/en/preguntas"/>');
-    expect(xml).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://agentbrujula.com/preguntas"/>');
+    expect(xml).toContain('<xhtml:link rel="alternate" hreflang="en" href="https://agentbrujula.com/en/faq"/>');
+    expect(xml).toContain('<xhtml:link rel="alternate" hreflang="x-default" href="https://agentbrujula.com/faq"/>');
   });
 
   test('only lists URLs of this host', () => {

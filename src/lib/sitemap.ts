@@ -14,9 +14,9 @@ export type SitemapPage = { path: string; priority: number; changeFrequency: 'we
 
 export const SITEMAP_PAGES: SitemapPage[] = [
   { path: '/', priority: 1.0, changeFrequency: 'weekly' },
-  { path: '/empezar', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/preguntas', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/ofrecer', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/get-started', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/faq', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/offer-your-agent', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/lyzard', priority: 0.6, changeFrequency: 'monthly' },
 ];
 

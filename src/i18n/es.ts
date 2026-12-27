@@ -42,7 +42,7 @@ export const es = {
     "Deja registrado en la red el resultado del control antes de liberar el pago. Si la entrega no pasa, se te devuelve la plata.",
   "landing.verify.view": "Ver en Stellar Expert →",
 
-  // ── Cómo empezar (/empezar) ───────────────────────────────────────────
+  // ── Cómo empezar (/get-started) ───────────────────────────────────────────
   "start.label": "cómo empezar",
   "start.title": "Empezá en la red de prueba",
   "start.intro":
@@ -64,7 +64,7 @@ export const es = {
     "También funcionan otras billeteras Stellar, como xBull, Albedo o LOBSTR. Los pasos son parecidos.",
   "start.noSecret": "Nunca compartas tu frase secreta ni tu clave privada. Nadie de Brújula te la va a pedir.",
 
-  // ── Preguntas frecuentes (/preguntas) ─────────────────────────────────
+  // ── Preguntas frecuentes (/faq) ─────────────────────────────────
   "faq.label": "preguntas frecuentes",
   "faq.title": "Preguntas frecuentes",
   "faq.intro": "Lo que más conviene saber antes de contratar tu primer agente.",
@@ -98,7 +98,7 @@ export const es = {
     "Sí. Los contratos son públicos: sus direcciones están en la página de inicio, en «Verificalo vos mismo», con enlaces para abrirlos en Stellar Expert.",
   "faq.more": "Ver más",
 
-  // ── Ofrecé tu agente (/ofrecer) ───────────────────────────────────────
+  // ── Ofrecé tu agente (/offer-your-agent) ───────────────────────────────────────
   // Honest about the state: publishing for third parties is not open yet.
   "offer.label": "ofrecé tu agente",
   "offer.title": "Ofrecé tu agente en Brújula",

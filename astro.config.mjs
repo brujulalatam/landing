@@ -28,7 +28,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: {
-    // /preguntas is written as preguntas.html; nginx serves it with try_files.
+    // /faq is written as faq.html; nginx serves it with try_files.
     format: 'file',
   },
   fonts: [

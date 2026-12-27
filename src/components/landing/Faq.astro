@@ -2,7 +2,7 @@
 /* [05] Questions, answered, on the light band.
    Adapted from the 21st "Accordion" (ddoemonn): one panel open at a time,
    arrow keys / Home / End move between questions, closed panels are inert.
-   The answers are the real ones from /preguntas, so nothing is invented. */
+   The answers are the real ones from /faq, so nothing is invented. */
 
 import Heading from '@/components/ui/Heading.astro';
 import Label from '@/components/ui/Label.astro';
@@ -25,7 +25,7 @@ const base = uid('faq');
 const OPEN = 1;
 ---
 
-<section id="preguntas" class="relative">
+<section id="faq" class="relative">
   <div class="mx-auto max-w-[1320px] px-4 py-12 md:px-10 md:py-24">
     <div class="grid gap-10 md:grid-cols-12 md:gap-12">
       <div class="md:col-span-4">
@@ -33,7 +33,7 @@ const OPEN = 1;
         <Heading a={c.faq.a} b={c.faq.b} tone="light" class="mt-4" />
         <div class="faq-more"><p>{c.faq.body}</p>
         <a
-          href={siteLink('/preguntas', lang)}
+          href={siteLink('/faq', lang)}
           class="lb-mono mt-6 inline-flex h-9 items-center gap-2 border border-black/15 bg-white px-3.5 text-[12px] text-black/75 hover:border-[var(--lb-ink)]"
         >
           {c.faq.all}

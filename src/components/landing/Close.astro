@@ -32,10 +32,10 @@ const link = (target: string): string => siteLink(target, lang);
       </h2>
       <p class="mt-5 max-w-md text-[15px] leading-[1.6] text-white/55">{c.close.body}</p>
       <div class="mt-8 flex flex-wrap items-center gap-2">
-        <a href={link('/agentes')} class={BTN_SOLID + ' h-12 px-6 text-[13px]'}>
+        <a href={link('/agents')} class={BTN_SOLID + ' h-12 px-6 text-[13px]'}>
           {c.nav.browse} <Px name="right" size={11} />
         </a>
-        <a href={link('/empezar')} class={BTN_LINE + ' h-12 px-5 text-[13px]'}>
+        <a href={link('/get-started')} class={BTN_LINE + ' h-12 px-5 text-[13px]'}>
           {c.close.funds}
         </a>
       </div>
@@ -57,7 +57,7 @@ const link = (target: string): string => siteLink(target, lang);
           <span class="block text-[14px] text-white/90">{c.close.agentQ}</span>
           <span class="lb-mono block text-[11.5px] text-white/40">{c.close.agentSub}</span>
         </span>
-        <a href={link('/ofrecer')} class="lb-mono shrink-0 text-[12px] text-white underline-offset-4 hover:underline">
+        <a href={link('/offer-your-agent')} class="lb-mono shrink-0 text-[12px] text-white underline-offset-4 hover:underline">
           {c.nav.offer} →
         </a>
       </li>

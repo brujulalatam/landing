@@ -29,10 +29,10 @@ const home = link('/');
    someone already signed in straight on. */
 const account: [string, string] = [c.nav.signIn, link('/login')];
 const MENU: [string, string][] = [
-  [c.nav.agents, '#agentes'],
-  [c.nav.how, '#como-funciona'],
-  [c.nav.faq, '#preguntas'],
-  [c.nav.offer, link('/ofrecer')],
+  [c.nav.agents, '#agents'],
+  [c.nav.how, '#how-it-works'],
+  [c.nav.faq, '#faq'],
+  [c.nav.offer, link('/offer-your-agent')],
   account,
 ];
 const PROMISES: IconName[] = ['lock', 'back', 'globe'];
@@ -93,15 +93,15 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
       <span class="hidden items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs text-[#c1ceff] xl:flex"><i class="size-1.5 rounded-full bg-[#b2c5ff]"></i>{c.nav.testMode}</span>
     </a>
     <div class="hidden items-center gap-4 xl:gap-7 text-[14px] text-white/75 lg:flex">
-      <a href="#agentes" class="hover:text-white">{c.nav.agents}</a>
-      <a href="#como-funciona" class="hover:text-white">{c.nav.how}</a>
-      <a href="#preguntas" class="hover:text-white">{c.nav.faq}</a>
-      <a href={link('/ofrecer')} class="hover:text-white">{c.nav.offer}</a>
+      <a href="#agents" class="hover:text-white">{c.nav.agents}</a>
+      <a href="#how-it-works" class="hover:text-white">{c.nav.how}</a>
+      <a href="#faq" class="hover:text-white">{c.nav.faq}</a>
+      <a href={link('/offer-your-agent')} class="hover:text-white">{c.nav.offer}</a>
     </div>
     <div class="flex items-center gap-2">
       <LangToggle lang={lang} path="/" class="mr-2" />
       <a href={account[1]} class={BTN + ' h-10 px-2 text-[14px] text-white/70 hover:text-white'}>{account[0]}</a>
-      <a href={link('/agentes')} class={BTN_SOLID + ' h-10 px-5 text-[14px]'}>{c.nav.browse} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
+      <a href={link('/agents')} class={BTN_SOLID + ' h-10 px-5 text-[14px]'}>{c.nav.browse} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12"/></svg></a>
     </div>
   </nav>
 
@@ -117,7 +117,7 @@ const PROMISES: IconName[] = ['lock', 'back', 'globe'];
         {
           chips.map((chip) => (
             <a
-              href={link('/agentes')}
+              href={link('/agents')}
               class="lb-mono inline-flex h-11 justify-center shrink-0 items-center gap-2 border border-white/12 bg-white/[0.04] px-4 text-[13px] text-white/85"
             >
               <OrbitIcon name={chip.icon} size={12} /> {chip.label}

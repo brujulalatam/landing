@@ -88,7 +88,7 @@ export type PageMeta = {
 /**
  * Everything the `<head>` of one page needs.
  *
- * `path` is the language-free path (`/preguntas`); the canonical URL is the
+ * `path` is the language-free path (`/faq`); the canonical URL is the
  * page in its own language, and every language is listed as an alternate,
  * with Spanish as `x-default`. `indexable: false` keeps a page (the 404) out
  * of search results.

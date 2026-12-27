@@ -15,9 +15,9 @@ import { Window } from 'happy-dom';
 import { beforeAll, describe, expect, test } from 'vitest';
 import Home from '@/pages/[...lang]/index.astro';
 import LyzardPage from '@/pages/[...lang]/lyzard.astro';
-import Faq from '@/pages/[...lang]/preguntas.astro';
-import Start from '@/pages/[...lang]/empezar.astro';
-import Offer from '@/pages/[...lang]/ofrecer.astro';
+import Faq from '@/pages/[...lang]/faq.astro';
+import Start from '@/pages/[...lang]/get-started.astro';
+import Offer from '@/pages/[...lang]/offer-your-agent.astro';
 import NotFound from '@/pages/404.astro';
 import NotFoundEn from '@/pages/en/404.astro';
 import { landingCopy } from '@/i18n/landing';
@@ -83,14 +83,14 @@ describe('landing page', () => {
     const doc = await render(Home, 'es');
     const browse = Array.from(doc.querySelectorAll('a')).filter((a) => a.textContent?.trim() === c.nav.browse);
     expect(browse.length).toBeGreaterThan(0);
-    for (const link of browse) expect(link.getAttribute('href')).toBe(`${DASHBOARD}/agentes`);
+    for (const link of browse) expect(link.getAttribute('href')).toBe(`${DASHBOARD}/agents`);
   });
 
   test('the composer sends its request to the catalogue on the dashboard', async () => {
     const doc = await render(Home, 'es');
     const cards = doc.querySelectorAll('[data-composer="card"]');
     expect(cards.length).toBeGreaterThan(0);
-    for (const card of cards) expect(card.getAttribute('data-target')).toBe(`${DASHBOARD}/agentes`);
+    for (const card of cards) expect(card.getAttribute('data-target')).toBe(`${DASHBOARD}/agents`);
   });
 
   test.each(['es', 'en'] as const)('Norte guides both composer layouts in %s', async (lang) => {
@@ -101,7 +101,7 @@ describe('landing page', () => {
     expect(guide?.querySelectorAll('[data-face]')).toHaveLength(6);
     expect(doc.querySelector('[data-norte-message]')?.getAttribute('data-tip')).toBe(copy.norte.tip);
     expect(doc.querySelector('[data-motion]')?.getAttribute('aria-label')).toBe(copy.norte.pause);
-    expect(doc.querySelector('[data-composer="bar"]')?.getAttribute('data-target')).toBe(`${DASHBOARD}/agentes`);
+    expect(doc.querySelector('[data-composer="bar"]')?.getAttribute('data-target')).toBe(`${DASHBOARD}/agents`);
     expect(doc.querySelectorAll('[data-composer="card"] [data-chip]')).toHaveLength(4);
   });
 
@@ -119,7 +119,7 @@ describe('landing page', () => {
       ? ['0,45 USDC', '0,35 USDC', '0,10 USDC']
       : ['0.45 USDC', '0.35 USDC', '0.10 USDC']);
     const link = new URL(card!.querySelector('a')!.getAttribute('href')!);
-    expect(link.origin + link.pathname).toBe(DASHBOARD + '/agentes');
+    expect(link.origin + link.pathname).toBe(DASHBOARD + '/agents');
     expect(link.searchParams.get('prompt')).toBe(example.request);
     expect(link.searchParams.get('chip')).toBe(chips.write);
   });
@@ -147,8 +147,8 @@ describe('landing page', () => {
   });
 
   test('links to the getting-started guide, the FAQ, the offer page and Lyzard', async () => {
-    expect(hrefs(await render(Home, 'es'))).toEqual(expect.arrayContaining(['/empezar', '/ofrecer', '/preguntas', '/lyzard']));
-    expect(hrefs(await render(Home, 'en'))).toEqual(expect.arrayContaining(['/en/empezar', '/en/ofrecer', '/en/preguntas', '/en/lyzard']));
+    expect(hrefs(await render(Home, 'es'))).toEqual(expect.arrayContaining(['/get-started', '/offer-your-agent', '/faq', '/lyzard']));
+    expect(hrefs(await render(Home, 'en'))).toEqual(expect.arrayContaining(['/en/get-started', '/en/offer-your-agent', '/en/faq', '/en/lyzard']));
   });
 
   test('proof section links each contract to Stellar Expert', async () => {
@@ -171,7 +171,7 @@ describe('landing page', () => {
   });
 
   test('every link is a page of this site, a dashboard screen, an anchor or an external site', async () => {
-    const own = /^(\/en(\/(empezar|preguntas|ofrecer|lyzard))?|\/(empezar|preguntas|ofrecer|lyzard)?)(#[\w-]+)?$/;
+    const own = /^(\/en(\/(get-started|faq|offer-your-agent|lyzard))?|\/(get-started|faq|offer-your-agent|lyzard)?)(#[\w-]+)?$/;
     for (const lang of ['es', 'en'] as const) {
       for (const href of hrefs(await render(Home, lang))) {
         const ok = own.test(href) || href.startsWith(`${DASHBOARD}/`) || href.startsWith('https://stellar.expert/') || href.startsWith('#');
@@ -229,9 +229,9 @@ describe('Lyzard page', () => {
 describe('reading pages and 404', () => {
   test('each reading page renders in both languages with its own canonical URL', async () => {
     const pages: [Page, string][] = [
-      [Faq, '/preguntas'],
-      [Start, '/empezar'],
-      [Offer, '/ofrecer'],
+      [Faq, '/faq'],
+      [Start, '/get-started'],
+      [Offer, '/offer-your-agent'],
     ];
     for (const [page, path] of pages) {
       for (const lang of ['es', 'en'] as const) {

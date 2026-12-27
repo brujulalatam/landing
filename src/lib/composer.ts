@@ -5,13 +5,13 @@
  * (`brujula:pedido`, `{ prompt, chip }`) and the visitor was taken to the
  * catalogue. The catalogue now lives on the dashboard, another origin that
  * cannot read this site's storage, so the same two fields travel in the
- * query instead: `/agentes?prompt=...&chip=...`. An empty prompt opens the
+ * query instead: `/agents?prompt=...&chip=...`. An empty prompt opens the
  * catalogue as it is.
  */
 
 import { dashboardUrl } from '@/lib/links';
 
-export const COMPOSER_ROUTE = '/agentes';
+export const COMPOSER_ROUTE = '/agents';
 
 /** The dashboard URL a request opens, from the composer's base target. */
 export function composerTarget(target: string, prompt: string, chip?: string): string {
