@@ -36,7 +36,7 @@ server {
     location = /en/preguntas { return 301 /en/faq$is_args$args; }
     location = /en/ofrecer { return 301 /en/offer-your-agent$is_args$args; }
     location = /agentes { return 301 https://app.agentbrujula.com/agents$is_args$args; }
-    location = /entrar { return 301 https://app.agentbrujula.com/login; }
+    location = /entrar { return 301 https://app.agentbrujula.com/login$is_args$args; }
 
     # App screens used to live on this host (single Next.js app). Old links and
     # bookmarks keep working: same path and query, on the dashboard.
