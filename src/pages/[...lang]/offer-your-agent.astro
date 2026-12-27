@@ -23,11 +23,11 @@ const MANIFESTS_URL = 'https://github.com/brujulalatam/agentbrujula/tree/main/mc
 
 const { lang } = Astro.props;
 const { t, tl } = translator(lang);
-const meta = PAGE_META.ofrecer[lang];
+const meta = PAGE_META.offerYourAgent[lang];
 ---
 
-<BaseLayout lang={lang} path="/ofrecer" title={meta.title} description={meta.description}>
-  <PublicPage lang={lang} path="/ofrecer" label={t('offer.label')} title={t('offer.title')} intro={t('offer.intro')}>
+<BaseLayout lang={lang} path="/offer-your-agent" title={meta.title} description={meta.description}>
+  <PublicPage lang={lang} path="/offer-your-agent" label={t('offer.label')} title={t('offer.title')} intro={t('offer.intro')}>
     <div role="status" class="mb-12 border border-dashed border-[var(--lb-ink)]/40 bg-white px-4 py-3.5">
       <p class="lb-mono text-[11px] uppercase tracking-[0.14em]">
         <span aria-hidden="true">□ </span>{t('offer.status')}
@@ -61,7 +61,7 @@ const meta = PAGE_META.ofrecer[lang];
 
     <div>
       <a
-        href={siteLink('/agentes', lang)}
+        href={siteLink('/agents', lang)}
         class="lb-mono inline-flex h-12 items-center gap-2 border border-[var(--lb-ink)] px-6 text-[13px] hover:bg-[var(--lb-ink)] hover:text-white"
       >
         {t('public.cta.agents')} →

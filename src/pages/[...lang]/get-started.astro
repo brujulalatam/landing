@@ -23,12 +23,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const { t } = translator(lang);
-const meta = PAGE_META.empezar[lang];
+const meta = PAGE_META.getStarted[lang];
 const LINK = 'lb-mono mt-3 inline-flex items-center gap-1.5 text-[12.5px] text-[var(--lb-ink)] underline underline-offset-4 hover:no-underline';
 ---
 
-<BaseLayout lang={lang} path="/empezar" title={meta.title} description={meta.description}>
-  <PublicPage lang={lang} path="/empezar" label={t('start.label')} title={t('start.title')} intro={t('start.intro')}>
+<BaseLayout lang={lang} path="/get-started" title={meta.title} description={meta.description}>
+  <PublicPage lang={lang} path="/get-started" label={t('start.label')} title={t('start.title')} intro={t('start.intro')}>
     <ol class="mb-10 list-none p-0">
       <Step num={1} title={t('start.s1.title')} body={t('start.s1.body')}>
         <a href="https://www.freighter.app" target="_blank" rel="noreferrer noopener" class={LINK}>freighter.app ↗</a>
@@ -47,7 +47,7 @@ const LINK = 'lb-mono mt-3 inline-flex items-center gap-1.5 text-[12.5px] text-[
       <span class="lb-mono mr-2 text-[11px] uppercase tracking-[0.14em]">■</span>{t('start.noSecret')}
     </div>
 
-    <a href={siteLink('/agentes', lang)} class="lb-mono inline-flex h-12 items-center gap-2 bg-[var(--lb-ink)] px-6 text-[13px] text-white hover:opacity-90">
+    <a href={siteLink('/agents', lang)} class="lb-mono inline-flex h-12 items-center gap-2 bg-[var(--lb-ink)] px-6 text-[13px] text-white hover:opacity-90">
       {t('public.cta.agents')} →
     </a>
   </PublicPage>

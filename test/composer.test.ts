@@ -5,20 +5,20 @@ const BASE = 'https://app.example.test';
 
 describe('composer', () => {
   test('sends requests to the same route the old app used', () => {
-    expect(COMPOSER_ROUTE).toBe('/agentes');
-    expect(composerBase(BASE)).toBe(`${BASE}/agentes`);
-    expect(composerBase()).toBe('https://app.agentbrujula.com/agentes');
+    expect(COMPOSER_ROUTE).toBe('/agents');
+    expect(composerBase(BASE)).toBe(`${BASE}/agents`);
+    expect(composerBase()).toBe('https://app.agentbrujula.com/agents');
   });
 
   test('carries the text and the chosen chip in the query', () => {
     const url = new URL(composerTarget(composerBase(BASE), '  Un informe sobre litio  ', 'Investigar'));
-    expect(url.origin + url.pathname).toBe(`${BASE}/agentes`);
+    expect(url.origin + url.pathname).toBe(`${BASE}/agents`);
     expect(url.searchParams.get('prompt')).toBe('Un informe sobre litio');
     expect(url.searchParams.get('chip')).toBe('Investigar');
   });
 
   test('an empty request opens the catalogue as it is', () => {
-    expect(composerTarget(composerBase(BASE), '   ', 'Investigar')).toBe(`${BASE}/agentes`);
+    expect(composerTarget(composerBase(BASE), '   ', 'Investigar')).toBe(`${BASE}/agents`);
   });
 
   test('encodes what the visitor typed', () => {

@@ -37,7 +37,7 @@ const contractLabel = (n: 1 | 2 | 3) => t(`landing.verify.c${n}.label`);
 const contractDesc = (n: 1 | 2 | 3) => t(`landing.verify.c${n}.desc`);
 ---
 
-<Dark id="que-revisamos">
+<Dark id="what-we-check">
   <div class="px-5 py-12 md:px-10 md:py-24">
     <div class="grid gap-6 md:grid-cols-12">
       <div class="md:col-span-5">
@@ -106,7 +106,7 @@ const contractDesc = (n: 1 | 2 | 3) => t(`landing.verify.c${n}.desc`);
     </div>
 
     {/* verify it yourself, folded: the technical words live only here */}
-    <details id="verificar" class="group mt-2 scroll-mt-6 border border-white/10 md:mt-3">
+    <details id="verify" class="group mt-2 scroll-mt-6 border border-white/10 md:mt-3">
       <summary class="lb-mono flex h-14 cursor-pointer list-none items-center justify-between px-5 text-[12.5px] text-white/70 hover:text-white [&::-webkit-details-marker]:hidden">
         <span class="flex items-center gap-2.5">
           <Px name="code" size={12} class="text-white" /> {c.trust.verify}

@@ -6,7 +6,7 @@
  * only inside "Verificalo vos mismo". Counts are templates with `{n}` so the
  * same strings work in the browser scripts.
  *
- * Links keep the paths the single app used (`/agentes`, `/login`...). They are
+ * Links keep the paths the single app used (`/agents`, `/login`...). They are
  * resolved by `siteLink` (`@/lib/links`): app screens go to the dashboard.
  */
 
@@ -187,8 +187,8 @@ const es = {
     status: "Modo prueba · dinero de prueba",
     nav: "Pie de página",
     columns: [
-      { title: "Producto", links: [["Agentes", "/agentes"], ["Cómo funciona", "#como-funciona"], ["Empezar", "/empezar"], ["Preguntas", "/preguntas"], ["Lyzard", "/lyzard"]] },
-      { title: "Para agentes", links: [["Ofrecé tu agente", "/ofrecer"], ["Verificar pagos", "/verify"]] },
+      { title: "Producto", links: [["Agentes", "/agents"], ["Cómo funciona", "#how-it-works"], ["Empezar", "/get-started"], ["Preguntas", "/faq"], ["Lyzard", "/lyzard"]] },
+      { title: "Para agentes", links: [["Ofrecé tu agente", "/offer-your-agent"], ["Verificar pagos", "/verify"]] },
       { title: "Cuenta", links: [["Entrar", "/login"], ["Crear cuenta", "/register"]] },
     ] as { title: string; links: [label: string, href: string][] }[],
     rail: "Dólares digitales (USDC) en la red Stellar",
@@ -372,8 +372,8 @@ const en: LandingCopy = {
     status: "Test mode · test money",
     nav: "Footer",
     columns: [
-      { title: "Product", links: [["Agents", "/agentes"], ["How it works", "#como-funciona"], ["Get started", "/empezar"], ["Questions", "/preguntas"], ["Lyzard", "/lyzard"]] },
-      { title: "For agents", links: [["Offer your agent", "/ofrecer"], ["Verify payments", "/verify"]] },
+      { title: "Product", links: [["Agents", "/agents"], ["How it works", "#how-it-works"], ["Get started", "/get-started"], ["Questions", "/faq"], ["Lyzard", "/lyzard"]] },
+      { title: "For agents", links: [["Offer your agent", "/offer-your-agent"], ["Verify payments", "/verify"]] },
       { title: "Account", links: [["Sign in", "/login"], ["Create account", "/register"]] },
     ],
     rail: "Digital dollars (USDC) on the Stellar network",

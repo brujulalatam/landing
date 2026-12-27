@@ -3,7 +3,7 @@
  *
  * The site is static, so the language cannot come from a cookie read on the
  * server the way the old Next.js layout did. Each page is built twice instead:
- * Spanish at the root (`/preguntas`) and English under `/en` (`/en/preguntas`),
+ * Spanish at the root (`/faq`) and English under `/en` (`/en/faq`),
  * with the same slugs. The ES / EN switch is a pair of links, and the choice
  * is remembered in the `lang` cookie (see `@/scripts/lang`).
  */
@@ -34,10 +34,10 @@ export function langPrefix(lang: Lang): string {
 /**
  * A site path in the given language. Keeps the query and the fragment.
  *
- *   localePath('es', '/preguntas')        → '/preguntas'
- *   localePath('en', '/preguntas')        → '/en/preguntas'
+ *   localePath('es', '/faq')        → '/faq'
+ *   localePath('en', '/faq')        → '/en/faq'
  *   localePath('en', '/')                 → '/en'
- *   localePath('en', '/#como-funciona')   → '/en#como-funciona'
+ *   localePath('en', '/#how-it-works')   → '/en#how-it-works'
  */
 export function localePath(lang: Lang, path: string): string {
   if (!path.startsWith('/')) throw new Error(`Expected a root-relative path, got "${path}"`);

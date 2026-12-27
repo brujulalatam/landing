@@ -1,7 +1,7 @@
 # Brújula landing
 
 The public marketing site of [Agent Brújula](https://agentbrujula.com): the landing page, the getting-started guide
-(`/empezar`), the FAQ (`/preguntas`), the offer-your-agent page (`/ofrecer`) and the Lyzard code review product page
+(`/get-started`), the FAQ (`/faq`), the offer-your-agent page (`/offer-your-agent`) and the Lyzard code review product page
 (`/lyzard`). Spanish is served at the root and English under `/en` with the same slugs.
 
 It is a static [Astro](https://astro.build) site (`output: 'static'`) with strict TypeScript and Tailwind CSS 4. There
@@ -38,7 +38,7 @@ npm run check      # typecheck (astro check) + lint (eslint) + test (vitest) + b
 
 ## Contracts with the dashboard
 
-- **Composer.** The landing composer opens `${PUBLIC_DASHBOARD_URL}/agentes?prompt=<text>&chip=<chip label>`. Both
+- **Composer.** The landing composer opens `${PUBLIC_DASHBOARD_URL}/agents?prompt=<text>&chip=<chip label>`. Both
   parameters are omitted when the text is empty. (The single Next.js app passed the same two fields through
   `sessionStorage`, which cannot cross origins.)
 - **Language.** The ES / EN choice is stored in the `lang` cookie (`es` or `en`, one year). When the site is served
@@ -52,11 +52,11 @@ npm run check      # typecheck (astro check) + lint (eslint) + test (vitest) + b
 `npm run build` writes a self-contained static site to `dist/`. Serve it with nginx (or any static file server) at
 `https://agentbrujula.com`:
 
-- Pages are files without a trailing slash: `/preguntas` is `dist/preguntas.html`, `/en` is `dist/en.html`. Use
+- Pages are files without a trailing slash: `/faq` is `dist/faq.html`, `/en` is `dist/en.html`. Use
   `try_files $uri $uri.html $uri/index.html =404`.
 - `dist/404.html` and `dist/en/404.html` are the not-found pages.
 - Files under `/_astro/` are content-hashed and can be cached forever.
-- `www` redirects to the apex. Paths of app screens that used to live on this host (`/login`, `/agentes`, `/verify`,
+- `www` redirects to the apex. Paths of app screens that used to live on this host (`/login`, `/agents`, `/verify`,
   ...) redirect to the dashboard with the same path and query.
 
 `deploy/nginx.conf.example` has a complete server block with all of the above.

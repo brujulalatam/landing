@@ -12,7 +12,7 @@ import { DASHBOARD_URL } from '@/config/env';
 import { localePath, type Lang } from '@/i18n/lang';
 
 /** The paths this site serves itself, in both languages. */
-export const LANDING_PATHS: readonly string[] = ['/', '/empezar', '/preguntas', '/ofrecer', '/lyzard'];
+export const LANDING_PATHS: readonly string[] = ['/', '/get-started', '/faq', '/offer-your-agent', '/lyzard'];
 
 type Query = Record<string, string | number | null | undefined>;
 
@@ -28,9 +28,9 @@ export function isLandingPath(path: string): boolean {
 /**
  * An app screen on the dashboard: `base` + the same path and query.
  *
- *   dashboardUrl('/agentes')                    → https://app.agentbrujula.com/agentes
- *   dashboardUrl('/login?volver=/pm')           → https://app.agentbrujula.com/login?volver=/pm
- *   dashboardUrl('/agentes', { prompt: 'hola' }) → https://app.agentbrujula.com/agentes?prompt=hola
+ *   dashboardUrl('/agents')                    → https://app.agentbrujula.com/agents
+ *   dashboardUrl('/login?returnTo=/pm')           → https://app.agentbrujula.com/login?returnTo=/pm
+ *   dashboardUrl('/agents', { prompt: 'hola' }) → https://app.agentbrujula.com/agents?prompt=hola
  *
  * Values in `query` are added to the path's own query; empty ones are skipped.
  */

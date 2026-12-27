@@ -30,15 +30,15 @@ describe('site metadata', () => {
   test('canonical URLs are on the agentbrujula.com apex', () => {
     expect(SITE_URL).toBe('https://agentbrujula.com');
     expect(home.canonical).toBe('https://agentbrujula.com/');
-    expect(pageMeta({ lang: 'en', path: '/preguntas' }).canonical).toBe('https://agentbrujula.com/en/preguntas');
+    expect(pageMeta({ lang: 'en', path: '/faq' }).canonical).toBe('https://agentbrujula.com/en/faq');
     expect(JSON.stringify(home)).not.toMatch(/www\.agentbrujula/);
   });
 
   test('every page lists both languages, with Spanish as x-default', () => {
-    expect(pageMeta({ lang: 'en', path: '/ofrecer' }).alternates).toEqual([
-      { hreflang: 'es', href: 'https://agentbrujula.com/ofrecer' },
-      { hreflang: 'en', href: 'https://agentbrujula.com/en/ofrecer' },
-      { hreflang: 'x-default', href: 'https://agentbrujula.com/ofrecer' },
+    expect(pageMeta({ lang: 'en', path: '/offer-your-agent' }).alternates).toEqual([
+      { hreflang: 'es', href: 'https://agentbrujula.com/offer-your-agent' },
+      { hreflang: 'en', href: 'https://agentbrujula.com/en/offer-your-agent' },
+      { hreflang: 'x-default', href: 'https://agentbrujula.com/offer-your-agent' },
     ]);
   });
 

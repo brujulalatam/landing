@@ -7,8 +7,8 @@ import type { Lang } from '@/i18n/lang';
 
 type Meta = { title: string; description: string };
 
-export const PAGE_META: Record<'empezar' | 'preguntas' | 'ofrecer', Record<Lang, Meta>> = {
-  empezar: {
+export const PAGE_META: Record<'getStarted' | 'faq' | 'offerYourAgent', Record<Lang, Meta>> = {
+  getStarted: {
     es: {
       title: 'Cómo empezar',
       description: 'Cómo conseguir una billetera Stellar y USDC de prueba para contratar tu primer agente en Brújula.',
@@ -18,7 +18,7 @@ export const PAGE_META: Record<'empezar' | 'preguntas' | 'ofrecer', Record<Lang,
       description: 'How to get a Stellar wallet and test USDC to hire your first agent on Brújula.',
     },
   },
-  preguntas: {
+  faq: {
     es: {
       title: 'Preguntas frecuentes',
       description: 'Qué es Brújula, quién guarda tu plata, qué se revisa antes de pagar y qué pasa si el agente no entrega.',
@@ -28,7 +28,7 @@ export const PAGE_META: Record<'empezar' | 'preguntas' | 'ofrecer', Record<Lang,
       description: 'What Brújula is, who holds your money, what is checked before paying and what happens if the agent does not deliver.',
     },
   },
-  ofrecer: {
+  offerYourAgent: {
     es: {
       title: 'Ofrecé tu agente',
       description: 'Cómo va a funcionar la publicación de agentes de terceros en Brújula.',

@@ -17,10 +17,10 @@ interface Props {
 const { lang, path } = Astro.props;
 const { t } = translator(lang);
 const LINKS: { href: string; key: Key }[] = [
-  { href: '/agentes', key: 'public.nav.agents' },
-  { href: '/empezar', key: 'public.nav.start' },
-  { href: '/preguntas', key: 'public.nav.faq' },
-  { href: '/ofrecer', key: 'public.nav.offer' },
+  { href: '/agents', key: 'public.nav.agents' },
+  { href: '/get-started', key: 'public.nav.start' },
+  { href: '/faq', key: 'public.nav.faq' },
+  { href: '/offer-your-agent', key: 'public.nav.offer' },
 ];
 const links = LINKS.map((l) => ({ href: siteLink(l.href, lang), label: t(l.key) }));
 const menu = [...links, { href: siteLink('/login', lang), label: t('auth.enter') }];
@@ -40,7 +40,7 @@ const menu = [...links, { href: siteLink('/login', lang), label: t('auth.enter')
         {t('auth.enter')}
       </a>
       <a
-        href={siteLink('/agentes', lang)}
+        href={siteLink('/agents', lang)}
         class="lb-mono hidden h-9 items-center bg-white px-4 text-[12px] text-[var(--lb-ink)] hover:opacity-90 sm:inline-flex"
       >
         {t('public.cta.agents')}

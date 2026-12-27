@@ -32,10 +32,10 @@ const FILTERS: ('all' | Cat)[] = ['all', 'research', 'write', 'decide', 'organiz
 
 const { lang } = Astro.props;
 const c = landingCopy(lang);
-const catalogue = siteLink('/agentes', lang);
+const catalogue = siteLink('/agents', lang);
 ---
 
-<section id="agentes" class="px-4 pb-8 pt-9 md:px-0 md:py-20" data-agents data-shown={c.agents.shown}>
+<section id="agents" class="px-4 pb-8 pt-9 md:px-0 md:py-20" data-agents data-shown={c.agents.shown}>
   <div class="mx-auto max-w-[1320px] md:px-10">
     <div class="flex items-end justify-between gap-4">
       <div>

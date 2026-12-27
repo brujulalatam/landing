@@ -6,26 +6,26 @@ describe('localePath', () => {
   test('Spanish lives at the root and English under /en, with the same slugs', () => {
     expect(localePath('es', '/')).toBe('/');
     expect(localePath('en', '/')).toBe('/en');
-    expect(localePath('es', '/preguntas')).toBe('/preguntas');
-    expect(localePath('en', '/preguntas')).toBe('/en/preguntas');
+    expect(localePath('es', '/faq')).toBe('/faq');
+    expect(localePath('en', '/faq')).toBe('/en/faq');
   });
 
   test('keeps the query and the fragment', () => {
-    expect(localePath('en', '/#como-funciona')).toBe('/en#como-funciona');
-    expect(localePath('es', '/#como-funciona')).toBe('/#como-funciona');
-    expect(localePath('en', '/empezar?x=1#y')).toBe('/en/empezar?x=1#y');
+    expect(localePath('en', '/#how-it-works')).toBe('/en#how-it-works');
+    expect(localePath('es', '/#how-it-works')).toBe('/#how-it-works');
+    expect(localePath('en', '/get-started?x=1#y')).toBe('/en/get-started?x=1#y');
   });
 
   test('only takes root-relative paths', () => {
-    expect(() => localePath('en', 'preguntas')).toThrow();
+    expect(() => localePath('en', 'faq')).toThrow();
   });
 });
 
 describe('splitLocale and normaliseLang', () => {
   test('reads the language back from a pathname', () => {
     expect(splitLocale('/en')).toEqual({ lang: 'en', path: '/' });
-    expect(splitLocale('/en/ofrecer')).toEqual({ lang: 'en', path: '/ofrecer' });
-    expect(splitLocale('/ofrecer')).toEqual({ lang: 'es', path: '/ofrecer' });
+    expect(splitLocale('/en/offer-your-agent')).toEqual({ lang: 'en', path: '/offer-your-agent' });
+    expect(splitLocale('/offer-your-agent')).toEqual({ lang: 'es', path: '/offer-your-agent' });
     expect(splitLocale('/english')).toEqual({ lang: 'es', path: '/english' });
   });
 

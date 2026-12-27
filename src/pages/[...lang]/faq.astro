@@ -19,24 +19,24 @@ interface Props {
 
 const QUESTIONS: { q: Key; a: Key; more?: string }[] = [
   { q: 'faq.q1', a: 'faq.a1' },
-  { q: 'faq.q2', a: 'faq.a2', more: '/agentes' },
-  { q: 'faq.q3', a: 'faq.a3', more: '/empezar' },
+  { q: 'faq.q2', a: 'faq.a2', more: '/agents' },
+  { q: 'faq.q3', a: 'faq.a3', more: '/get-started' },
   { q: 'faq.q4', a: 'faq.a4' },
-  { q: 'faq.q5', a: 'faq.a5', more: '/#que-revisamos' },
+  { q: 'faq.q5', a: 'faq.a5', more: '/#what-we-check' },
   { q: 'faq.q6', a: 'faq.a6' },
   { q: 'faq.q7', a: 'faq.a7' },
-  { q: 'faq.q8', a: 'faq.a8', more: '/empezar' },
-  { q: 'faq.q9', a: 'faq.a9', more: '/ofrecer' },
-  { q: 'faq.q10', a: 'faq.a10', more: '/#verificar' },
+  { q: 'faq.q8', a: 'faq.a8', more: '/get-started' },
+  { q: 'faq.q9', a: 'faq.a9', more: '/offer-your-agent' },
+  { q: 'faq.q10', a: 'faq.a10', more: '/#verify' },
 ];
 
 const { lang } = Astro.props;
 const { t } = translator(lang);
-const meta = PAGE_META.preguntas[lang];
+const meta = PAGE_META.faq[lang];
 ---
 
-<BaseLayout lang={lang} path="/preguntas" title={meta.title} description={meta.description}>
-  <PublicPage lang={lang} path="/preguntas" label={t('faq.label')} title={t('faq.title')} intro={t('faq.intro')}>
+<BaseLayout lang={lang} path="/faq" title={meta.title} description={meta.description}>
+  <PublicPage lang={lang} path="/faq" label={t('faq.label')} title={t('faq.title')} intro={t('faq.intro')}>
     <div class="border-b border-[var(--lb-ink)]/10">
       {
         QUESTIONS.map(({ q, a, more }, i) => (

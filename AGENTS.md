@@ -10,6 +10,8 @@ Static Astro site for `https://agentbrujula.com`. Read `README.md` for what it i
   messages, pull requests and docs.
 - **Spanish only appears in user-facing copy**: the dictionaries and page copy in `src/i18n/`. Every user-facing
   string exists in both Spanish and English with the same keys.
+- **URLs are in English, always**: paths, query parameters and `#anchors`, also on the Spanish pages. The old Spanish
+  addresses only live as permanent redirects in the backend's `deploy/nginx/agentbrujula.conf`.
 - **App screens live on the dashboard.** Never hardcode an app route as a plain `href`; build it with `siteLink()` or
   `dashboardUrl()` from `@/lib/links` so it points at `PUBLIC_DASHBOARD_URL`.
 - **No new claims in copy.** Only say what the product does today. The Lyzard page never names the model or its
